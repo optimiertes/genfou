@@ -1,0 +1,442 @@
+/**
+ * Genfou Additional Theme Styles
+ *
+ * Additional styles that complement Foundation and the main stylesheet.
+ *
+ * @package Genfou
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   Back to Top Button
+   ========================================================================== */
+
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    font-size: 24px;
+    line-height: 50px;
+    text-align: center;
+    color: var(--genfou-white);
+    background-color: var(--genfou-primary);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top:hover,
+.back-to-top:focus {
+    background-color: color-mix(in srgb, var(--genfou-primary) 80%, black);
+    transform: translateY(-3px);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ==========================================================================
+   Responsive Embeds
+   ========================================================================== */
+
+.responsive-embed {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.responsive-embed iframe,
+.responsive-embed object,
+.responsive-embed embed {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.responsive-embed.widescreen {
+    padding-bottom: 56.25%;
+}
+
+.responsive-embed.square {
+    padding-bottom: 100%;
+}
+
+/* ==========================================================================
+   Author Bio
+   ========================================================================== */
+
+.author-bio {
+    display: flex;
+    gap: var(--genfou-spacing-lg);
+    padding: var(--genfou-spacing-lg);
+    margin-top: var(--genfou-spacing-xl);
+    background-color: var(--genfou-light-gray);
+    border-radius: 4px;
+}
+
+.author-avatar img {
+    border-radius: 50%;
+}
+
+.author-info {
+    flex: 1;
+}
+
+.author-name {
+    margin-bottom: var(--genfou-spacing-sm);
+    font-size: 1.25rem;
+}
+
+.author-description {
+    margin-bottom: var(--genfou-spacing-sm);
+    color: var(--genfou-secondary);
+}
+
+.author-link {
+    font-weight: 600;
+}
+
+@media (max-width: 639px) {
+    .author-bio {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .author-avatar {
+        margin: 0 auto;
+    }
+}
+
+/* ==========================================================================
+   Related Posts
+   ========================================================================== */
+
+.related-posts {
+    margin-top: var(--genfou-spacing-xxl);
+    padding-top: var(--genfou-spacing-xl);
+    border-top: 1px solid var(--genfou-light-gray);
+}
+
+.related-posts-title {
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.related-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--genfou-spacing-lg);
+}
+
+.related-post {
+    text-align: center;
+}
+
+.related-post-thumbnail img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: var(--genfou-spacing-sm);
+}
+
+.related-post-title {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.related-post-title a {
+    color: var(--genfou-black);
+    text-decoration: none;
+}
+
+.related-post-title a:hover,
+.related-post-title a:focus {
+    color: var(--genfou-primary);
+}
+
+/* ==========================================================================
+   Social Share Links
+   ========================================================================== */
+
+.social-share-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--genfou-spacing-sm);
+    margin-top: var(--genfou-spacing-lg);
+}
+
+.share-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--genfou-white);
+    border-radius: 4px;
+    transition: opacity 0.2s ease;
+}
+
+.share-link:hover,
+.share-link:focus {
+    opacity: 0.9;
+    color: var(--genfou-white);
+}
+
+.share-twitter {
+    background-color: #1da1f2;
+}
+
+.share-facebook {
+    background-color: #1877f2;
+}
+
+.share-linkedin {
+    background-color: #0a66c2;
+}
+
+/* ==========================================================================
+   Keyboard Navigation
+   ========================================================================== */
+
+.keyboard-navigation *:focus {
+    outline: 3px solid var(--genfou-primary);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Reading Progress
+   ========================================================================== */
+
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--genfou-primary);
+    z-index: 9999;
+    transition: width 0.1s ease;
+}
+
+/* ==========================================================================
+   Search Form Enhancements
+   ========================================================================== */
+
+.search-form {
+    display: flex;
+    gap: var(--genfou-spacing-sm);
+}
+
+.search-form .search-field {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.search-form .search-submit {
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Post Navigation Enhancements
+   ========================================================================== */
+
+.post-navigation .nav-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--genfou-spacing-lg);
+}
+
+.post-navigation .nav-previous,
+.post-navigation .nav-next {
+    padding: var(--genfou-spacing-md);
+    background-color: var(--genfou-light-gray);
+    border-radius: 4px;
+}
+
+.post-navigation .nav-next {
+    text-align: right;
+}
+
+.post-navigation .nav-subtitle {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--genfou-secondary);
+    margin-bottom: var(--genfou-spacing-xs);
+}
+
+.post-navigation .nav-title {
+    font-weight: 600;
+}
+
+@media (max-width: 639px) {
+    .post-navigation .nav-links {
+        grid-template-columns: 1fr;
+    }
+
+    .post-navigation .nav-next {
+        text-align: left;
+    }
+}
+
+/* ==========================================================================
+   Archive Page Headers
+   ========================================================================== */
+
+.page-header {
+    margin-bottom: var(--genfou-spacing-xl);
+    padding-bottom: var(--genfou-spacing-lg);
+    border-bottom: 1px solid var(--genfou-light-gray);
+}
+
+.page-title {
+    margin-bottom: var(--genfou-spacing-sm);
+}
+
+.archive-description {
+    color: var(--genfou-secondary);
+}
+
+/* ==========================================================================
+   404 Page
+   ========================================================================== */
+
+.error-404 .page-header {
+    text-align: center;
+    border-bottom: none;
+}
+
+.error-404 .page-content {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.error-404 .search-form {
+    justify-content: center;
+    margin-bottom: var(--genfou-spacing-xl);
+}
+
+.error-404 .widget {
+    text-align: left;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .site-header,
+    .site-footer,
+    .main-navigation,
+    .widget-area,
+    .post-navigation,
+    .comments-area,
+    .back-to-top,
+    .social-share-links {
+        display: none !important;
+    }
+
+    .site-content {
+        padding: 0 !important;
+    }
+
+    .content-area {
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.875em;
+    }
+
+    a[href^="#"]::after,
+    a[href^="javascript:"]::after {
+        content: "";
+    }
+}
+
+/* ==========================================================================
+   Foundation Overrides
+   ========================================================================== */
+
+/* Ensure our custom variables take precedence */
+.button.primary,
+.button.primary:hover {
+    background-color: var(--genfou-primary);
+}
+
+.button.secondary,
+.button.secondary:hover {
+    background-color: var(--genfou-secondary);
+}
+
+/* Callout boxes */
+.callout {
+    margin-bottom: var(--genfou-spacing-lg);
+    padding: var(--genfou-spacing-md);
+    border-radius: 4px;
+}
+
+.callout.primary {
+    background-color: color-mix(in srgb, var(--genfou-primary) 10%, white);
+    border-left: 4px solid var(--genfou-primary);
+}
+
+.callout.success {
+    background-color: color-mix(in srgb, var(--genfou-success) 10%, white);
+    border-left: 4px solid var(--genfou-success);
+}
+
+.callout.warning {
+    background-color: color-mix(in srgb, var(--genfou-warning) 10%, white);
+    border-left: 4px solid var(--genfou-warning);
+}
+
+.callout.alert {
+    background-color: color-mix(in srgb, var(--genfou-alert) 10%, white);
+    border-left: 4px solid var(--genfou-alert);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.mt-1 { margin-top: var(--genfou-spacing-md); }
+.mb-1 { margin-bottom: var(--genfou-spacing-md); }
+.mt-2 { margin-top: var(--genfou-spacing-xl); }
+.mb-2 { margin-bottom: var(--genfou-spacing-xl); }
+
+.pt-0 { padding-top: 0; }
+.pb-0 { padding-bottom: 0; }
+.pt-1 { padding-top: var(--genfou-spacing-md); }
+.pb-1 { padding-bottom: var(--genfou-spacing-md); }
+.pt-2 { padding-top: var(--genfou-spacing-xl); }
+.pb-2 { padding-bottom: var(--genfou-spacing-xl); }
+
+.hidden { display: none !important; }
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }

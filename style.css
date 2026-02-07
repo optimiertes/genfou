@@ -1,0 +1,973 @@
+/*
+Theme Name: Genfou
+Theme URI: https://github.com/optimiertes/genfou
+Author: Genfou Team
+Author URI: https://github.com/optimiertes
+Description: Genesis and Foundation for WordPress - A modern, lightweight WordPress theme combining Genesis Framework patterns with Foundation CSS for responsive, accessible websites.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.4
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: genfou
+Tags: accessibility-ready, blog, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, one-column, right-sidebar, rtl-language-support, sticky-post, theme-options, threaded-comments, translation-ready, two-columns
+
+Genfou WordPress Theme
+Copyright (C) 2024 Genfou Team
+
+This theme combines the architectural patterns of the Genesis Framework
+with the responsive grid system of Foundation CSS.
+*/
+
+/* ==========================================================================
+   Foundation Overrides & Theme Styles
+   ========================================================================== */
+
+:root {
+    /* Color Palette */
+    --genfou-primary: #1779ba;
+    --genfou-secondary: #767676;
+    --genfou-success: #3adb76;
+    --genfou-warning: #ffae00;
+    --genfou-alert: #cc4b37;
+    --genfou-light-gray: #e6e6e6;
+    --genfou-medium-gray: #cacaca;
+    --genfou-dark-gray: #8a8a8a;
+    --genfou-black: #0a0a0a;
+    --genfou-white: #fefefe;
+
+    /* Typography */
+    --genfou-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    --genfou-font-family-monospace: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --genfou-line-height: 1.6;
+
+    /* Spacing */
+    --genfou-spacing-xs: 0.25rem;
+    --genfou-spacing-sm: 0.5rem;
+    --genfou-spacing-md: 1rem;
+    --genfou-spacing-lg: 1.5rem;
+    --genfou-spacing-xl: 2rem;
+    --genfou-spacing-xxl: 3rem;
+
+    /* Layout */
+    --genfou-container-max: 1200px;
+    --genfou-sidebar-width: 300px;
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--genfou-font-family);
+    font-size: 1rem;
+    line-height: var(--genfou-line-height);
+    color: var(--genfou-black);
+    background-color: var(--genfou-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0 0 var(--genfou-spacing-md);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+    margin: 0 0 var(--genfou-spacing-md);
+}
+
+a {
+    color: var(--genfou-primary);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+    color: color-mix(in srgb, var(--genfou-primary) 80%, black);
+}
+
+/* ==========================================================================
+   Layout - Foundation Grid Inspired
+   ========================================================================== */
+
+.genfou-container {
+    width: 100%;
+    max-width: var(--genfou-container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--genfou-spacing-md);
+    padding-right: var(--genfou-spacing-md);
+}
+
+.genfou-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: calc(var(--genfou-spacing-md) * -1);
+    margin-right: calc(var(--genfou-spacing-md) * -1);
+}
+
+.genfou-column {
+    flex: 1 1 0;
+    padding-left: var(--genfou-spacing-md);
+    padding-right: var(--genfou-spacing-md);
+}
+
+/* Column sizing */
+.genfou-small-12 { flex: 0 0 100%; max-width: 100%; }
+.genfou-small-6 { flex: 0 0 50%; max-width: 50%; }
+
+@media (min-width: 640px) {
+    .genfou-medium-8 { flex: 0 0 66.66667%; max-width: 66.66667%; }
+    .genfou-medium-4 { flex: 0 0 33.33333%; max-width: 33.33333%; }
+    .genfou-medium-6 { flex: 0 0 50%; max-width: 50%; }
+    .genfou-medium-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+@media (min-width: 1024px) {
+    .genfou-large-8 { flex: 0 0 66.66667%; max-width: 66.66667%; }
+    .genfou-large-4 { flex: 0 0 33.33333%; max-width: 33.33333%; }
+    .genfou-large-9 { flex: 0 0 75%; max-width: 75%; }
+    .genfou-large-3 { flex: 0 0 25%; max-width: 25%; }
+}
+
+/* ==========================================================================
+   Site Structure
+   ========================================================================== */
+
+.site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-content {
+    flex: 1;
+    padding: var(--genfou-spacing-xl) 0;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+    background-color: var(--genfou-white);
+    border-bottom: 1px solid var(--genfou-light-gray);
+    padding: var(--genfou-spacing-md) 0;
+}
+
+.site-header .genfou-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--genfou-spacing-md);
+}
+
+.site-branding {
+    flex-shrink: 0;
+}
+
+.site-title {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.site-title a {
+    color: var(--genfou-black);
+    text-decoration: none;
+}
+
+.site-title a:hover,
+.site-title a:focus {
+    color: var(--genfou-primary);
+}
+
+.site-description {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--genfou-secondary);
+}
+
+/* Custom Logo */
+.custom-logo-link {
+    display: block;
+}
+
+.custom-logo {
+    max-height: 60px;
+    width: auto;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--genfou-spacing-sm);
+}
+
+.nav-menu li {
+    position: relative;
+}
+
+.nav-menu a {
+    display: block;
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-md);
+    color: var(--genfou-black);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus,
+.nav-menu .current-menu-item > a {
+    background-color: var(--genfou-primary);
+    color: var(--genfou-white);
+}
+
+/* Dropdown menus */
+.nav-menu .sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    min-width: 200px;
+    padding: var(--genfou-spacing-sm) 0;
+    background-color: var(--genfou-white);
+    border: 1px solid var(--genfou-light-gray);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    list-style: none;
+}
+
+.nav-menu li:hover > .sub-menu,
+.nav-menu li:focus-within > .sub-menu {
+    display: block;
+}
+
+.nav-menu .sub-menu a {
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-md);
+    border-radius: 0;
+}
+
+/* Mobile menu toggle */
+.menu-toggle {
+    display: none;
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-md);
+    background-color: var(--genfou-primary);
+    color: var(--genfou-white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+@media (max-width: 639px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .nav-menu.toggled {
+        display: flex;
+    }
+
+    .nav-menu .sub-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        padding-left: var(--genfou-spacing-md);
+    }
+}
+
+/* ==========================================================================
+   Content
+   ========================================================================== */
+
+.content-area {
+    width: 100%;
+}
+
+.site-main {
+    padding: 0;
+}
+
+/* Posts & Pages */
+.hentry {
+    margin-bottom: var(--genfou-spacing-xxl);
+}
+
+.entry-header {
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.entry-title {
+    margin-bottom: var(--genfou-spacing-sm);
+}
+
+.entry-title a {
+    color: var(--genfou-black);
+    text-decoration: none;
+}
+
+.entry-title a:hover,
+.entry-title a:focus {
+    color: var(--genfou-primary);
+}
+
+.entry-meta {
+    font-size: 0.875rem;
+    color: var(--genfou-secondary);
+}
+
+.entry-meta a {
+    color: var(--genfou-secondary);
+}
+
+.entry-meta a:hover,
+.entry-meta a:focus {
+    color: var(--genfou-primary);
+}
+
+.entry-meta span::after {
+    content: " \2022 ";
+}
+
+.entry-meta span:last-child::after {
+    content: "";
+}
+
+.entry-content,
+.entry-summary {
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.entry-content > *:last-child,
+.entry-summary > *:last-child {
+    margin-bottom: 0;
+}
+
+.entry-footer {
+    font-size: 0.875rem;
+    color: var(--genfou-secondary);
+    padding-top: var(--genfou-spacing-md);
+    border-top: 1px solid var(--genfou-light-gray);
+}
+
+/* Featured Image */
+.post-thumbnail {
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.post-thumbnail img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+
+.widget-area {
+    padding-top: var(--genfou-spacing-xl);
+}
+
+@media (min-width: 1024px) {
+    .widget-area {
+        padding-top: 0;
+    }
+}
+
+.widget {
+    margin-bottom: var(--genfou-spacing-xl);
+}
+
+.widget:last-child {
+    margin-bottom: 0;
+}
+
+.widget-title {
+    font-size: 1.125rem;
+    margin-bottom: var(--genfou-spacing-md);
+    padding-bottom: var(--genfou-spacing-sm);
+    border-bottom: 2px solid var(--genfou-primary);
+}
+
+.widget ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.widget li {
+    padding: var(--genfou-spacing-xs) 0;
+    border-bottom: 1px solid var(--genfou-light-gray);
+}
+
+.widget li:last-child {
+    border-bottom: none;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    background-color: var(--genfou-black);
+    color: var(--genfou-white);
+    padding: var(--genfou-spacing-xl) 0;
+}
+
+.footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--genfou-spacing-xl);
+    margin-bottom: var(--genfou-spacing-xl);
+}
+
+.footer-widgets .widget-title {
+    color: var(--genfou-white);
+    border-bottom-color: var(--genfou-primary);
+}
+
+.footer-widgets a {
+    color: var(--genfou-light-gray);
+}
+
+.footer-widgets a:hover,
+.footer-widgets a:focus {
+    color: var(--genfou-white);
+}
+
+.site-info {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--genfou-medium-gray);
+    padding-top: var(--genfou-spacing-lg);
+    border-top: 1px solid var(--genfou-dark-gray);
+}
+
+.site-info a {
+    color: var(--genfou-light-gray);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.button,
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+    display: inline-block;
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-lg);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    color: var(--genfou-white);
+    background-color: var(--genfou-primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.button:hover,
+.button:focus,
+button:hover,
+button:focus,
+input[type="button"]:hover,
+input[type="button"]:focus,
+input[type="reset"]:hover,
+input[type="reset"]:focus,
+input[type="submit"]:hover,
+input[type="submit"]:focus {
+    background-color: color-mix(in srgb, var(--genfou-primary) 80%, black);
+    color: var(--genfou-white);
+}
+
+.button.secondary {
+    background-color: var(--genfou-secondary);
+}
+
+.button.success {
+    background-color: var(--genfou-success);
+}
+
+.button.alert {
+    background-color: var(--genfou-alert);
+}
+
+.button.hollow {
+    background-color: transparent;
+    color: var(--genfou-primary);
+    border: 1px solid var(--genfou-primary);
+}
+
+.button.hollow:hover,
+.button.hollow:focus {
+    background-color: var(--genfou-primary);
+    color: var(--genfou-white);
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+
+label {
+    display: block;
+    margin-bottom: var(--genfou-spacing-xs);
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: var(--genfou-spacing-sm);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--genfou-black);
+    background-color: var(--genfou-white);
+    border: 1px solid var(--genfou-medium-gray);
+    border-radius: 4px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="url"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--genfou-primary);
+    box-shadow: 0 0 0 3px rgba(23, 121, 186, 0.2);
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* ==========================================================================
+   Comments
+   ========================================================================== */
+
+.comments-area {
+    margin-top: var(--genfou-spacing-xxl);
+    padding-top: var(--genfou-spacing-xl);
+    border-top: 1px solid var(--genfou-light-gray);
+}
+
+.comments-title {
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.comment-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.comment {
+    padding: var(--genfou-spacing-lg) 0;
+    border-bottom: 1px solid var(--genfou-light-gray);
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--genfou-spacing-md);
+    margin-bottom: var(--genfou-spacing-md);
+}
+
+.comment-author .avatar {
+    border-radius: 50%;
+}
+
+.comment-author .fn {
+    font-weight: 600;
+}
+
+.comment-metadata {
+    font-size: 0.875rem;
+    color: var(--genfou-secondary);
+}
+
+.comment-content {
+    margin-left: 60px;
+}
+
+.comment .children {
+    list-style: none;
+    margin: var(--genfou-spacing-lg) 0 0;
+    padding-left: var(--genfou-spacing-xl);
+}
+
+.comment-respond {
+    margin-top: var(--genfou-spacing-xl);
+}
+
+.comment-reply-title {
+    margin-bottom: var(--genfou-spacing-md);
+}
+
+.comment-form label {
+    display: block;
+    margin-bottom: var(--genfou-spacing-xs);
+}
+
+.comment-form .form-submit {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Pagination
+   ========================================================================== */
+
+.pagination,
+.post-navigation,
+.comments-pagination {
+    margin-top: var(--genfou-spacing-xl);
+    padding-top: var(--genfou-spacing-lg);
+    border-top: 1px solid var(--genfou-light-gray);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--genfou-spacing-sm);
+}
+
+.page-numbers,
+.nav-links a {
+    display: inline-block;
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-md);
+    text-decoration: none;
+    color: var(--genfou-black);
+    background-color: var(--genfou-light-gray);
+    border-radius: 4px;
+}
+
+.page-numbers:hover,
+.page-numbers:focus,
+.nav-links a:hover,
+.nav-links a:focus {
+    background-color: var(--genfou-primary);
+    color: var(--genfou-white);
+}
+
+.page-numbers.current {
+    background-color: var(--genfou-primary);
+    color: var(--genfou-white);
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+    background-color: var(--genfou-white);
+    clip: auto !important;
+    clip-path: none;
+    color: var(--genfou-black);
+    display: block;
+    font-size: 1rem;
+    height: auto;
+    left: 5px;
+    line-height: normal;
+    padding: var(--genfou-spacing-md);
+    text-decoration: none;
+    top: 5px;
+    width: auto;
+    z-index: 100000;
+}
+
+.alignleft {
+    float: left;
+    margin-right: var(--genfou-spacing-lg);
+    margin-bottom: var(--genfou-spacing-md);
+}
+
+.alignright {
+    float: right;
+    margin-left: var(--genfou-spacing-lg);
+    margin-bottom: var(--genfou-spacing-md);
+}
+
+.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: var(--genfou-spacing-md);
+}
+
+.alignwide {
+    margin-left: calc(var(--genfou-spacing-xl) * -1);
+    margin-right: calc(var(--genfou-spacing-xl) * -1);
+    max-width: none;
+}
+
+.alignfull {
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    max-width: 100vw;
+    width: 100vw;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+
+:focus {
+    outline: 2px solid var(--genfou-primary);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--genfou-primary);
+    outline-offset: 2px;
+}
+
+/* Skip Link */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    z-index: 9999;
+    padding: var(--genfou-spacing-md);
+    background-color: var(--genfou-primary);
+    color: var(--genfou-white);
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ==========================================================================
+   WordPress Core Styles
+   ========================================================================== */
+
+.wp-caption {
+    max-width: 100%;
+    margin-bottom: var(--genfou-spacing-md);
+}
+
+.wp-caption img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.wp-caption-text {
+    font-size: 0.875rem;
+    color: var(--genfou-secondary);
+    text-align: center;
+    padding: var(--genfou-spacing-sm);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--genfou-spacing-md);
+    margin-bottom: var(--genfou-spacing-lg);
+}
+
+.gallery-item {
+    margin: 0;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.sticky .entry-header::before {
+    content: "Featured";
+    display: inline-block;
+    padding: var(--genfou-spacing-xs) var(--genfou-spacing-sm);
+    margin-bottom: var(--genfou-spacing-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--genfou-white);
+    background-color: var(--genfou-primary);
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   Block Editor Styles
+   ========================================================================== */
+
+.wp-block-button .wp-block-button__link {
+    display: inline-block;
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-lg);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--genfou-white);
+    background-color: var(--genfou-primary);
+    border-radius: 4px;
+}
+
+.wp-block-quote {
+    margin: var(--genfou-spacing-lg) 0;
+    padding: var(--genfou-spacing-md) var(--genfou-spacing-lg);
+    border-left: 4px solid var(--genfou-primary);
+    background-color: var(--genfou-light-gray);
+}
+
+.wp-block-quote cite {
+    display: block;
+    margin-top: var(--genfou-spacing-sm);
+    font-size: 0.875rem;
+    color: var(--genfou-secondary);
+}
+
+.wp-block-code {
+    padding: var(--genfou-spacing-md);
+    background-color: var(--genfou-black);
+    color: var(--genfou-white);
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.wp-block-code code {
+    font-family: var(--genfou-font-family-monospace);
+    font-size: 0.875rem;
+}
+
+.wp-block-table {
+    width: 100%;
+    margin-bottom: var(--genfou-spacing-lg);
+    border-collapse: collapse;
+}
+
+.wp-block-table th,
+.wp-block-table td {
+    padding: var(--genfou-spacing-sm) var(--genfou-spacing-md);
+    border: 1px solid var(--genfou-light-gray);
+    text-align: left;
+}
+
+.wp-block-table th {
+    background-color: var(--genfou-light-gray);
+    font-weight: 600;
+}
+
+.wp-block-separator {
+    margin: var(--genfou-spacing-xl) 0;
+    border: none;
+    border-top: 1px solid var(--genfou-light-gray);
+}
+
+.wp-block-separator.is-style-wide {
+    border-top-width: 2px;
+}
+
+.wp-block-separator.is-style-dots {
+    border: none;
+    text-align: center;
+}
+
+.wp-block-separator.is-style-dots::before {
+    content: "\00b7 \00b7 \00b7";
+    font-size: 1.5rem;
+    letter-spacing: 1rem;
+    color: var(--genfou-dark-gray);
+}
